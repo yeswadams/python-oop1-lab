@@ -2,15 +2,19 @@
 
 class Book:
     def __init__(self, title: str, page_count: int):
-        # attributes
         self.title = title
-        self.page_count = page_count 
+        self.page_count = page_count
 
-        #Method
-    def turn_page(self):
-        if type(self.page_count) is int:
-            print("Flipping the page...wow, you read fast!")
+    @property
+    def page_count(self):
+        return self._page_count
+
+    @page_count.setter
+    def page_count(self, value):
+        if isinstance(value, int):
+            self._page_count = value
         else:
-            print("page count must be an interger")
-    
-        
+            print("page_count must be an integer")
+
+    def turn_page(self):
+        print("Flipping the page...wow, you read fast!")
