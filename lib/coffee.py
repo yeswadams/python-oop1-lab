@@ -1,14 +1,21 @@
 #!/usr/bin/env python3
 
 class Coffee:
-    def __init__(self, size: str, price: int):
+    def __init__(self, size, price):
         self.size = size
         self.price = price
-    
-        valid_sizes = {"Small", "Medium", "Large"}
-        if self.size not in valid_sizes:
-            print("Size must be either: Small, Medium or large")
+
+    @property
+    def size(self):
+        return self._size
+
+    @size.setter
+    def size(self, value):
+        if value in ["Small", "Medium", "Large"]:
+            self._size = value
+        else:
+            print("size must be Small, Medium, or Large")
 
     def tip(self):
-        print('This coffee is great, here’s a tip!')
-        self.price += 1
+        print("This coffee is great, here’s a tip!")
+        self.price += 1.0
